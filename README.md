@@ -2,7 +2,7 @@
 
 A lightweight, independent open-source tool for reproducible local LLM inference measurements. No cloud API keys, telemetry, account or model downloads are built into the benchmark.
 
-**Status:** v0.1.0, early development. Command-line tool; graphical dashboard and installer are on the roadmap. Tested with simulated local API servers, not yet validated across real GPU hardware or model versions.
+**Status:** v0.2.0, early development. Desktop dashboard and command-line tool. Tested with simulated local API servers, not yet validated across real GPU hardware or model versions.
 
 ## Features
 - Ollama and llama.cpp server adapters using direct IPv4 loopback HTTP.
@@ -13,7 +13,19 @@ A lightweight, independent open-source tool for reproducible local LLM inference
 - JSON and CSV per-run reports, median/min/max by model, failure reporting.
 - Standard-library core, Python 3.10+; designed for Windows and Linux.
 
-## Quick start
+## Desktop dashboard
+
+On Windows, double-click `Start_Windows.cmd` after installing Python 3.10+ (with Tkinter). On Linux or Windows run:
+
+```bash
+python -m local_ai_benchmark gui
+```
+
+Linux may require a distribution package such as python3-tk. Start your local Ollama or llama.cpp server first. Select its port, find installed models, select one or several models (Ctrl-click for multiple), choose the prompt suite and start the benchmark. Completed measurements update the comparison chart and table. The dashboard displays median generation throughput, first visible text latency, and total latency. Select a local directory for JSON/CSV reports. Stop finishes the current request before exiting and retains completed samples; it is not an immediate cancellation of the inference server. On a stalled request the socket inactivity timeout is 120 seconds. Closing an active window requests the same safe stop.
+
+No actual model is downloaded or started by the benchmark. Only trusted local backends should be used. The GUI uses the same engine as the CLI; it is not a separate benchmarking methodology. For an optional resource monitor install the monitor extra.
+
+## Command-line quick start
 
 Install Python 3.10 or newer. Start a **trusted, locally configured** inference server and install a model using your chosen runtime before running the benchmark.
 
@@ -62,7 +74,8 @@ Runtime references:
 
 ## Roadmap
 
-- v0.2: accessible graphical interface; verified real-backend compatibility matrix.
+- v0.2: graphical interface, a shared runner, and safe stop during multi-model benchmarks (implemented).
+- Next: verified real-backend compatibility matrix and a native Windows installer.
 - v0.3: reproducibility manifest with runtime and configuration fingerprints, charts and hardware comparisons.
 - v0.4: automated release packaging and cross-platform integration tests.
 - v1.0: stable release following real hardware testing and community feedback.
