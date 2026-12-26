@@ -221,3 +221,11 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local AI Benchmark: private output and secrets
+results/
+.env.*
+*.pem
+*.key
+.DS_Store
+Thumbs.db
